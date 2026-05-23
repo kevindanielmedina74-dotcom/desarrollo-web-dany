@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instituto Polivalente Sebastián Martínez Rivera</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --azul: #0A2463;
+      --azul-medio: #1E3A8A;
+      --celeste: #3B82F6;
+      --dorado: #F59E0B;
+      --dorado-claro: #FCD34D;
+      --blanco: #F8FAFC;
+      --gris: #94A3B8;
+      --oscuro: #0F172A;
+      --verde: #10B981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--oscuro);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(10, 36, 99, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid var(--dorado);
+      animation: slideDown 0.6s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo .escudo {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 0 20px rgba(245,158,11,0.5);
+    }
+
+    .nav-logo-text .nombre {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--dorado);
+      line-height: 1;
+    }
+
+    .nav-logo-text .sub {
+      font-size: 0.65rem;
+      color: var(--gris);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--blanco);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--dorado);
+      color: var(--oscuro);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* FONDO DINÁMICO */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(245,158,11,0.12) 0%, transparent 50%),
+        linear-gradient(160deg, #0A2463 0%, #0F172A 50%, #1E3A8A 100%);
+    }
+
+    /* AQUI VA TU IMAGEN DE FONDO DEL MURAL */
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      /* 🖼️ REEMPLAZA 'tu-imagen-mural.jpg' con la ruta de tu foto del mural */
+      background-image: url('images/mural-fachada.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.18;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Partículas flotantes */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--dorado);
+      border-radius: 50%;
+      animation: float linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+    }
+
+    .particle:nth-child(1)  { left: 10%; animation-duration: 12s; animation-delay: 0s;   width: 3px; height: 3px; }
+    .particle:nth-child(2)  { left: 25%; animation-duration: 15s; animation-delay: 2s;   background: var(--celeste); }
+    .particle:nth-child(3)  { left: 40%; animation-duration: 10s; animation-delay: 4s;   width: 6px; height: 6px; }
+    .particle:nth-child(4)  { left: 60%; animation-duration: 18s; animation-delay: 1s;   background: var(--verde); }
+    .particle:nth-child(5)  { left: 75%; animation-duration: 13s; animation-delay: 6s;   width: 3px; height: 3px; }
+    .particle:nth-child(6)  { left: 88%; animation-duration: 16s; animation-delay: 3s;   background: var(--celeste); }
+    .particle:nth-child(7)  { left: 50%; animation-duration: 11s; animation-delay: 8s;   }
+    .particle:nth-child(8)  { left: 5%;  animation-duration: 14s; animation-delay: 5s;   background: var(--verde); width: 5px; height: 5px; }
+
+    /* Línea diagonal decorativa */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 120px;
+      background: var(--oscuro);
+      clip-path: polygon(0 100%, 100% 100%, 100% 60%, 0 0);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8rem 3rem 6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid var(--dorado);
+      color: var(--dorado);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+
+    .hero-title .highlight {
+      display: block;
+      background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #CBD5E1;
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      animation: fadeInUp 0.8s ease 0.6s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.8s both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--dorado), #D97706);
+      color: var(--oscuro);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(245,158,11,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(245,158,11,0.6);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--blanco);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.25);
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--celeste);
+      color: var(--celeste);
+      transform: translateY(-3px);
+    }
+
+    /* FOTO PRINCIPAL DEL COLEGIO */
+    .hero-image-box {
+      position: relative;
+      animation: fadeInUp 0.8s ease 0.5s both;
+    }
+
+    .hero-img-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid rgba(245,158,11,0.3);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(245,158,11,0.1);
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #1E3A8A, #0A2463);
+    }
+
+    /* 🖼️ IMAGEN PRINCIPAL: foto del mural + estudiantes */
+    .hero-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Placeholder cuando no hay imagen */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .img-placeholder .icon { font-size: 3rem; }
+    .img-placeholder .label {
+      font-size: 0.8rem;
+      color: var(--dorado);
+      font-weight: 500;
+      padding: 0.4rem 1rem;
+      border: 1px dashed var(--dorado);
+      border-radius: 100px;
+    }
+
+    /* Badges flotantes */
+    .badge-float {
+      position: absolute;
+      background: var(--oscuro);
+      border: 2px solid var(--dorado);
+      border-radius: 12px;
+      padding: 0.6rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      animation: pulse 2s ease-in-out infinite;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    .badge-float.top-left {
+      top: -16px;
+      left: -16px;
+      color: var(--verde);
+      border-color: var(--verde);
+      animation-delay: 0.5s;
+    }
+
+    .badge-float.bottom-right {
+      bottom: -16px;
+      right: -16px;
+      color: var(--dorado);
+      animation-delay: 1s;
+    }
+
+    .badge-float.top-right {
+      top: -16px;
+      right: -16px;
+      color: var(--celeste);
+      border-color: var(--celeste);
+    }
+
+    /* ===== SECCIÓN CONTADORES ===== */
+    .stats-section {
+      padding: 6rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 2px;
+      color: var(--blanco);
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, var(--celeste), var(--dorado));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, rgba(30,58,138,0.4), rgba(10,36,99,0.6));
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--dorado), var(--celeste));
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--dorado);
+      box-shadow: 0 20px 60px rgba(245,158,11,0.15);
+    }
+
+    .stat-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .stat-number {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 3.5rem;
+      letter-spacing: 2px;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: #94A3B8;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    /* ===== GALERÍA ===== */
+    .gallery-section {
+      padding: 6rem 3rem;
+      background: linear-gradient(180deg, var(--oscuro) 0%, rgba(10,36,99,0.3) 100%);
+    }
+
+    .gallery-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #1E3A8A, #0A2463);
+      border: 2px solid rgba(59,130,246,0.15);
+      cursor: pointer;
+      transition: all 0.4s;
+      group: true;
+    }
+
+    .gallery-item.wide { grid-column: span 2; aspect-ratio: 2/1; }
+    .gallery-item.tall { grid-row: span 2; aspect-ratio: 1/2; }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+      border-color: var(--dorado);
+      box-shadow: 0 10px 40px rgba(245,158,11,0.2);
+      z-index: 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    /* Overlay de galería */
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(10,36,99,0.95) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blanco);
+    }
+
+    .gallery-overlay-tag {
+      font-size: 0.7rem;
+      color: var(--dorado);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Placeholder imagen galería */
+    .gallery-ph {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.8rem;
+    }
+
+    .gallery-ph .ph-icon { font-size: 2rem; opacity: 0.5; }
+    .gallery-ph .ph-label {
+      font-size: 0.7rem;
+      color: var(--dorado);
+      opacity: 0.7;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    /* ===== FRASE MOTIVACIONAL ===== */
+    .quote-section {
+      padding: 5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(245,158,11,0.05));
+    }
+
+    .quote-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 8rem;
+      line-height: 0.5;
+      color: var(--dorado);
+      opacity: 0.3;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .quote-text {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--blanco);
+      margin-bottom: 1.5rem;
+    }
+
+    .quote-text .em {
+      background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .quote-author {
+      font-size: 0.85rem;
+      color: var(--gris);
+      letter-spacing: 1px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: rgba(10,36,99,0.6);
+      border-top: 1px solid rgba(59,130,246,0.2);
+      padding: 2rem 3rem;
+      text-align: center;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-nav a {
+      text-decoration: none;
+      color: var(--gris);
+      font-size: 0.88rem;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover { color: var(--dorado); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(148,163,184,0.6);
+    }
+
+    .footer-copy span { color: var(--dorado); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        padding: 6rem 1.5rem 4rem;
+        gap: 2.5rem;
+      }
+
+      .hero-image-box { order: -1; }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-item.wide { grid-column: span 2; }
+      .gallery-item.tall { grid-row: span 1; aspect-ratio: 1; }
+
+      .stats-section,
+      .gallery-section,
+      .quote-section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== NAVBAR ======== -->
+  <nav>
+    <div class="nav-logo">
+      <div class= 
+      <div class="nav-logo-text">
+        <div class="nombre">Inst. Sebastián Martínez</div>
+        <div class="sub">Aguanqueterique · La Paz · Honduras</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="Untitled-1.html" class="active">Inicio</a></li>
+      <li><a href="Untitled-2.html">Oferta Académica</a></li>
+      <li><a href="Untitled-3.html">Ubicación</a></li>
+    </ul>
+  </nav>
+
+  <!-- ======== HERO ======== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <!-- 🖼️ IMAGEN DE FONDO: reemplaza por tu foto del mural de la fachada -->
+    <div 
+    <div class="grid-overlay"></div>
+
+    <!-- Partículas animadas -->
+    <div class="particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <div class="hero-content">
+      <!-- Texto principal -->
+      <div>
+        <div class="hero-badge">
+          🎓 Educación Técnica de Excelencia · Desde Honduras
+        </div>
+        <h1 class="hero-title">
+          Tu Futuro<br>
+          <span class="highlight">Digital</span><br>
+          Comienza Aquí
+        </h1>
+        <p class="hero-desc">
+          En el <strong>Instituto Polivalente Sebastián Martínez Rivera</strong> transformamos tu pasión por la tecnología en una carrera profesional exitosa. Del 7° al 12° grado, construimos líderes digitales para Honduras y el mundo.
+        </p>
+        <div class="hero-btns">
+          <a href="Untitled-2.html" class="btn-primary">
+            💻 Conoce nuestra oferta académica →
+          </a>
+          <a href="Untitled-3.html" class="btn-secondary">
+            📍 ¿Cómo llegar?
+          </a>
+        </div>
+      </div>
+
+      <!-- Imagen principal -->
+      <div class="hero-image-box">
+        <div class="hero-img-frame">
+          <!--
+            🖼️ INSTRUCCIONES PARA AGREGAR TU IMAGEN:
+            1. Crea una carpeta llamada "images" junto a este archivo HTML
+            2. Coloca tu foto del mural + estudiantes con el nombre: mural-principal.jpg
+            3. Descomenta la línea <img> de abajo y borra el div .img-placeholder
+
+            <img src="images/mural-principal.jpg" alt="Mural fachada Instituto Sebastián Martínez con estudiantes">
+          -->
+          <div class="img-placeholder">
+            <div class="icon">🏫</div>
+            <div style="font-size:0.95rem; font-weight:600; color: #94A3B8;">
+              Foto del Mural de la Fachada<br>
+              <small style="opacity:0.7">+ Estudiantes con uniformes sonriendo</small>
+            </div>
+            <div class="label">📁 Insertar: images/mural-principal.jpg</div>
+          </div>
+        </div>
+
+        <!-- Badges flotantes decorativos -->
+        <div class="badge-float top-left">
+          🟢 <span>Matriculaciones Abiertas</span>
+        </div>
+        <div class="badge-float top-right">
+          💻 <span>Bachillerato Técnico</span>
+        </div>
+        <div class="badge-float bottom-right">
+          🏆 <span>+1000 Graduados</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CONTADORES ======== -->
+  <section class="stats-section">
+    <div class="section-header">
+      <p class="section-tag">✨ Nuestros Logros</p>
+      <h2 class="section-title">Números que <span>Inspiran</span></h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-icon">💻</span>
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Laboratorio moderno de computación con equipos actualizados y conexión a internet</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🎓</span>
+        <div class="stat-number">+1000</div>
+        <div class="stat-label">Graduados exitosos en Informática impactando Honduras y el mundo</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🏆</span>
+        <div class="stat-number">7°–12°</div>
+        <div class="stat-label">Formación integral desde Ciclo Básico hasta Bachillerato Técnico Profesional</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== GALERÍA ======== -->
+  <section class="gallery-section">
+    <div class="gallery-inner">
+      <div class="section-header">
+        <p class="section-tag">📸 Vida Estudiantil</p>
+        <h2 class="section-title">Momentos que nos <span>Definen</span></h2>
+      </div>
+
+      <div class="gallery-grid">
+
+        <!-- Imagen 1 — ANCHA -->
+        <div class="gallery-item wide">
+          <!--
+            🖼️ INSERTAR: Foto del Gran Concurso de Baile Moderno
+            Reemplaza el div.gallery-ph por:
+            <img src="images/baile-moderno.jpg" alt="Gran Concurso de Baile Moderno">
+          -->
+          <div class="gallery-ph">
+            <div class="ph-icon">💃</div>
+            <div class="ph-label">Gran Concurso de Baile Moderno<br><em>Insertar: images/baile-moderno.jpg</em></div>
+          </div>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <span class="gallery-overlay-tag">🎭 Arte y Cultura</span>
+              Gran Concurso de Baile Moderno
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagen 2 -->
+        <div class="gallery-item">
+          <!--
+            🖼️ INSERTAR: Foto de torneo deportivo
+            <img src="images/deporte.jpg" alt="Torneo deportivo">
+          -->
+          <div class="gallery-ph">
+            <div class="ph-icon">⚽</div>
+            <div class="ph-label">Torneos Deportivos<br><em>images/deporte.jpg</em></div>
+          </div>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <span class="gallery-overlay-tag">🏆 Deportes</span>
+              Torneos Inter-secciones
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagen 3 -->
+        <div class="gallery-item">
+          <!--
+            🖼️ INSERTAR: Foto en laboratorio de computación
+            <img src="images/laboratorio.jpg" alt="Laboratorio de Computación">
+          -->
+          <div class="gallery-ph">
+            <div class="ph-icon">💻</div>
+            <div class="ph-label">Lab. de Computación<br><em>images/laboratorio.jpg</em></div>
+          </div>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <span class="gallery-overlay-tag">💻 Tecnología</span>
+              Laboratorio de Computación
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagen 4 — ALTA -->
+        <div class="gallery-item tall">
+          <!--
+            🖼️ INSERTAR: Foto de graduación
+            <img src="images/graduacion.jpg" alt="Ceremonia de Graduación">
+          -->
+          <div class="gallery-ph">
+            <div class="ph-icon">🎓</div>
+            <div class="ph-label">Ceremonia de Graduación<br><em>images/graduacion.jpg</em></div>
+          </div>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <span class="gallery-overlay-tag">🎓 Logros</span>
+              Ceremonia de Graduación
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagen 5 -->
+        <div class="gallery-item">
+          <!--
+            🖼️ INSERTAR: Foto de acto cívico o evento patrio
+            <img src="images/acto-civico.jpg" alt="Acto Cívico">
+          -->
+          <div class="gallery-ph">
+            <div class="ph-icon">🇭🇳</div>
+            <div class="ph-label">Actos Cívicos<br><em>images/acto-civico.jpg</em></div>
+          </div>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <span class="gallery-overlay-tag">🇭🇳 Civismo</span>
+              Actos Patrióticos
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagen 6 -->
+        <div class="gallery-item">
+          <!--
+            🖼️ INSERTAR: Foto de actividades extracurriculares
+            <img src="images/extracurricular.jpg" alt="Actividades extracurriculares">
+          -->
+          <div class="gallery-ph">
+            <div class="ph-icon">🎨</div>
+            <div class="ph-label">Actividades Extracurriculares<br><em>images/extracurricular.jpg</em></div>
+          </div>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <span class="gallery-overlay-tag">🌟 Talento</span>
+              Eventos Artísticos y Creativos
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FRASE MOTIVACIONAL ======== -->
+  <section class="quote-section">
+    <div class="quote-inner">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">
+        El código es el <span class="em">lenguaje del futuro</span>.<br>
+        Aprende a escribir tu propia historia de éxito.
+      </p>
+      <p class="quote-author">— Instituto Polivalente Sebastián Martínez Rivera · Aguanqueterique, La Paz</p>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer>
+    
+    <p class="footer-copy">
+      © 2025 <span>Instituto Polivalente Sebastián Martínez Rivera</span> · Aguanqueterique, La Paz, Honduras 🇭🇳
+    </p>
+  </footer>
+
+</body>
+</html>

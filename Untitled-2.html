@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oferta Académica · Instituto Sebastián Martínez Rivera</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul: #0A2463;
+      --azul-medio: #1E3A8A;
+      --celeste: #3B82F6;
+      --dorado: #F59E0B;
+      --dorado-claro: #FCD34D;
+      --blanco: #F8FAFC;
+      --gris: #94A3B8;
+      --oscuro: #0F172A;
+      --verde: #10B981;
+      --violeta: #8B5CF6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--oscuro);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(10, 36, 99, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid var(--dorado);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo .escudo {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 0 20px rgba(245,158,11,0.5);
+    }
+
+    .nav-logo-text .nombre {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--dorado);
+      line-height: 1;
+    }
+
+    .nav-logo-text .sub {
+      font-size: 0.65rem;
+      color: var(--gris);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--blanco);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--dorado);
+      color: var(--oscuro);
+    }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      padding: 9rem 3rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(59,130,246,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 30%, rgba(245,158,11,0.1) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(10,36,99,0.8) 0%, transparent 100%);
+    }
+
+    /* Fondo imagen academico */
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      /* 🖼️ REEMPLAZA con imagen del laboratorio de computación */
+      background-image: url('images/laboratorio-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+    }
+
+    .page-hero-inner {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .page-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .page-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 3px;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title span {
+      background: linear-gradient(135deg, var(--celeste), var(--dorado));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-desc {
+      font-size: 1.1rem;
+      color: #CBD5E1;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Separador decorativo */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem auto;
+      width: fit-content;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--dorado));
+    }
+
+    .divider::after { background: linear-gradient(90deg, var(--dorado), transparent); }
+    .divider span { color: var(--dorado); font-size: 1.2rem; }
+
+    /* ===== SECCIÓN CICLO BÁSICO ===== */
+    .ciclo-section {
+      padding: 5rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .ciclo-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+
+    .ciclo-card.reverse { direction: rtl; }
+    .ciclo-card.reverse > * { direction: ltr; }
+
+    .ciclo-nivel {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid var(--celeste);
+      color: var(--celeste);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .ciclo-nivel.gold {
+      background: rgba(245,158,11,0.15);
+      border-color: var(--dorado);
+      color: var(--dorado);
+    }
+
+    .ciclo-heading {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 2px;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .ciclo-subheading {
+      font-size: 1rem;
+      color: var(--dorado);
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+
+    .ciclo-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #CBD5E1;
+      margin-bottom: 2rem;
+    }
+
+    .materias-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .materias-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: #CBD5E1;
+      padding: 0.6rem 1rem;
+      background: rgba(30,58,138,0.3);
+      border-radius: 8px;
+      border: 1px solid rgba(59,130,246,0.15);
+      transition: all 0.3s;
+    }
+
+    .materias-list li:hover {
+      border-color: var(--dorado);
+      color: var(--blanco);
+      background: rgba(245,158,11,0.08);
+    }
+
+    .materias-list .check {
+      width: 20px;
+      height: 20px;
+      background: var(--verde);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      flex-shrink: 0;
+      color: white;
+    }
+
+    /* Imagen del ciclo */
+    .ciclo-img-box {
+      position: relative;
+    }
+
+    .ciclo-img-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid rgba(59,130,246,0.2);
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #1E3A8A, #0A2463);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      position: relative;
+    }
+
+    .ciclo-img-frame.gold-border {
+      border-color: rgba(245,158,11,0.3);
+    }
+
+    .ciclo-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ciclo-img-ph {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .ciclo-img-ph .ph-icon { font-size: 3.5rem; }
+    .ciclo-img-ph .ph-title { font-size: 0.95rem; font-weight: 600; color: #94A3B8; }
+    .ciclo-img-ph .ph-label {
+      font-size: 0.72rem;
+      color: var(--dorado);
+      border: 1px dashed var(--dorado);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      opacity: 0.8;
+    }
+
+    /* Decoración geométrica */
+    .geo-deco {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border: 3px solid var(--dorado);
+      border-radius: 12px;
+      opacity: 0.3;
+    }
+
+    .geo-deco.tl { top: -16px; left: -16px; }
+    .geo-deco.br { bottom: -16px; right: -16px; }
+
+    /* ===== BACHILLERATO - TARJETAS DE HABILIDADES ===== */
+    .bach-section {
+      padding: 5rem 3rem;
+      background: linear-gradient(180deg, rgba(10,36,99,0.2), transparent);
+    }
+
+    .bach-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 2px;
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, var(--celeste), var(--dorado));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .skill-card {
+      background: linear-gradient(135deg, rgba(30,58,138,0.4), rgba(10,36,99,0.6));
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .skill-card.verde::before  { background: linear-gradient(90deg, var(--verde), transparent); }
+    .skill-card.celeste::before { background: linear-gradient(90deg, var(--celeste), transparent); }
+    .skill-card.dorado::before  { background: linear-gradient(90deg, var(--dorado), transparent); }
+    .skill-card.violeta::before { background: linear-gradient(90deg, var(--violeta), transparent); }
+    .skill-card.rojo::before    { background: linear-gradient(90deg, #EF4444, transparent); }
+    .skill-card.rosa::before    { background: linear-gradient(90deg, #EC4899, transparent); }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--dorado);
+      box-shadow: 0 20px 60px rgba(245,158,11,0.12);
+    }
+
+    .skill-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .skill-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-desc {
+      font-size: 0.88rem;
+      color: #94A3B8;
+      line-height: 1.6;
+    }
+
+    /* ===== GALERÍA BACHILLERATO ===== */
+    .bach-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .bach-img-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(59,130,246,0.15);
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #1E3A8A, #0A2463);
+      position: relative;
+      cursor: pointer;
+      transition: all 0.4s;
+    }
+
+    .bach-img-item:hover {
+      transform: scale(1.03);
+      border-color: var(--dorado);
+      box-shadow: 0 15px 40px rgba(245,158,11,0.2);
+    }
+
+    .bach-img-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bach-img-ph {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .bach-img-ph .ph-icon  { font-size: 2.5rem; }
+    .bach-img-ph .ph-title { font-size: 0.82rem; color: #94A3B8; font-weight: 500; }
+    .bach-img-ph .ph-label { font-size: 0.68rem; color: var(--dorado); opacity: 0.7; }
+
+    .bach-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(10,36,99,0.95) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .bach-img-item:hover .bach-img-overlay { opacity: 1; }
+
+    /* ===== FRASE MOTIVACIONAL ===== */
+    .frase-section {
+      padding: 6rem 3rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .frase-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        rgba(59,130,246,0.05) 0%,
+        rgba(245,158,11,0.05) 100%);
+    }
+
+    .frase-box {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      background: linear-gradient(135deg, rgba(30,58,138,0.4), rgba(10,36,99,0.6));
+      border: 1px solid rgba(245,158,11,0.3);
+      border-radius: 24px;
+      padding: 4rem;
+    }
+
+    .frase-box::before {
+      content: '"';
+      font-family: 'Bebas Neue', cursive;
+      font-size: 12rem;
+      position: absolute;
+      top: -2rem;
+      left: 2rem;
+      color: var(--dorado);
+      opacity: 0.15;
+      line-height: 1;
+    }
+
+    .frase-text {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .frase-text .em {
+      background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .frase-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--dorado), #D97706);
+      color: var(--oscuro);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(245,158,11,0.4);
+    }
+
+    .frase-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(245,158,11,0.6);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: rgba(10,36,99,0.6);
+      border-top: 1px solid rgba(59,130,246,0.2);
+      padding: 2rem 3rem;
+      text-align: center;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-nav a {
+      text-decoration: none;
+      color: var(--gris);
+      font-size: 0.88rem;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover { color: var(--dorado); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(148,163,184,0.6);
+    }
+
+    .footer-copy span { color: var(--dorado); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+
+      .ciclo-card {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .ciclo-card.reverse { direction: ltr; }
+
+      .materias-list { grid-template-columns: 1fr; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+
+      .bach-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .ciclo-section,
+      .bach-section,
+      .frase-section { padding: 4rem 1.5rem; }
+
+      .frase-box { padding: 2.5rem 1.5rem; }
+
+      .page-hero { padding: 7rem 1.5rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== NAVBAR ======== -->
+  <nav>
+    <div class="nav-logo">
+      <div class="escudo">🏫</div>
+      <div class="nav-logo-text">
+        <div class="nombre">Inst. Sebastián Martínez</div>
+        <div class="sub">Aguanqueterique · La Paz · Honduras</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="Untitled-1.html">Inicio</a></li>
+      <li><a href="Untitled-2.html" class="active">Oferta Académica</a></li>
+      <li><a href="Untitled-3.html">Ubicación</a></li>
+    </ul>
+  </nav>
+
+  <!-- ======== PAGE HERO ======== -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-inner">
+      <p class="page-tag">💻 Inspiración Tecnológica</p>
+      <h1 class="page-title">Oferta <span>Académica</span></h1>
+      <div class="divider"><span>⭐</span></div>
+      <p class="page-desc">
+        Dos caminos, un mismo destino: la excelencia. Desde las bases sólidas del Ciclo Básico hasta el dominio tecnológico del Bachillerato Técnico Profesional en Informática.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======== CICLO BÁSICO ======== -->
+  <section class="ciclo-section">
+
+    <div class="ciclo-card">
+      <!-- Texto -->
+      <div>
+        <div class="ciclo-nivel">📚 Ciclo Básico · 7°, 8° y 9° Grado</div>
+        <h2 class="ciclo-heading">Construyendo las Bases del<br>Conocimiento</h2>
+        <p class="ciclo-subheading">"Donde todo gran profesional comienza"</p>
+        <p class="ciclo-desc">
+          El Ciclo Básico proporciona una formación académica sólida e integral que prepara a cada estudiante para enfrentar los desafíos del mundo moderno. Aquí no solo aprenderás matemáticas, ciencias y español: también darás tus primeros pasos en el fascinante universo de la tecnología digital.
+        </p>
+        <ul class="materias-list">
+          <li><span class="check">✓</span> Matemáticas</li>
+          <li><span class="check">✓</span> Español y Literatura</li>
+          <li><span class="check">✓</span> Ciencias Naturales</li>
+          <li><span class="check">✓</span> Ciencias Sociales</li>
+          <li><span class="check">✓</span> Inglés</li>
+          <li><span class="check">✓</span> Computación Básica</li>
+          <li><span class="check">✓</span> Educación Física</li>
+          <li><span class="check">✓</span> Arte y Cultura</li>
+        </ul>
+      </div>
+
+      <!-- Imagen -->
+      <div class="ciclo-img-box">
+        <div class="ciclo-img-frame">
+          <!--
+            🖼️ INSERTAR: Foto de estudiantes de Ciclo Básico en clases
+            Reemplaza el div.ciclo-img-ph por:
+            <img src="images/ciclo-basico.jpg" alt="Estudiantes del Ciclo Básico">
+          -->
+          <div class="ciclo-img-ph">
+            <div class="ph-icon">📚</div>
+            <div class="ph-title">Foto: Estudiantes del Ciclo Básico<br>en el aula o patio del instituto</div>
+            <div class="ph-label">📁 Insertar: images/ciclo-basico.jpg</div>
+          </div>
+        </div>
+        <div class="geo-deco tl"></div>
+        <div class="geo-deco br"></div>
+      </div>
+    </div>
+
+    <!-- ===== BACHILLERATO TÉCNICO ===== -->
+    <div class="ciclo-card reverse">
+      <!-- Imagen -->
+      <div class="ciclo-img-box">
+        <div class="ciclo-img-frame gold-border">
+          <!--
+            🖼️ INSERTAR: Foto de estudiantes de Bachillerato en el laboratorio de computación
+            <img src="images/bachillerato-lab.jpg" alt="Estudiantes Bachillerato en Laboratorio">
+          -->
+          <div class="ciclo-img-ph">
+            <div class="ph-icon">💻</div>
+            <div class="ph-title">Foto: Bachillerato en Informática<br>Estudiantes en el laboratorio de cómputo</div>
+            <div class="ph-label">📁 Insertar: images/bachillerato-lab.jpg</div>
+          </div>
+        </div>
+        <div class="geo-deco tl"></div>
+        <div class="geo-deco br" style="border-color: var(--dorado);"></div>
+      </div>
+
+      <!-- Texto -->
+      <div>
+        <div class="ciclo-nivel gold">🏆 Bachillerato Técnico · 10°, 11° y 12° Grado</div>
+        <h2 class="ciclo-heading">Domina el Mundo del<br>Software y el Hardware</h2>
+        <p class="ciclo-subheading">"El código es el lenguaje del futuro — háblalo con fluidez"</p>
+        <p class="ciclo-desc">
+          El Bachillerato Técnico Profesional en Informática te convierte en un profesional completo, capaz de diseñar, programar y mantener sistemas tecnológicos. Trabajarás en equipo, resolverás problemas reales de la comunidad de Aguanqueterique y construirás un portafolio de proyectos que impresionará a cualquier empleador o universidad.
+        </p>
+        <ul class="materias-list">
+          <li><span class="check">✓</span> Programación</li>
+          <li><span class="check">✓</span> Ensamblaje de PCs</li>
+          <li><span class="check">✓</span> Redes de Computadoras</li>
+          <li><span class="check">✓</span> Base de Datos</li>
+          <li><span class="check">✓</span> Diseño Web</li>
+          <li><span class="check">✓</span> Sistemas Operativos</li>
+          <li><span class="check">✓</span> Emprendimiento Digital</li>
+          <li><span class="check">✓</span> Proyecto Comunitario</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ======== HABILIDADES QUE DESARROLLARÁS ======== -->
+  <section class="bach-section">
+    <div class="bach-inner">
+      <div class="section-header">
+        <p class="section-tag">🚀 Bachillerato en Informática</p>
+        <h2 class="section-title">Habilidades que <span>Desarrollarás</span></h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card verde">
+          <span class="skill-icon">💻</span>
+          <div class="skill-name">Programación</div>
+          <p class="skill-desc">Aprende a crear aplicaciones y resolver problemas del mundo real con lógica computacional y lenguajes modernos.</p>
+        </div>
+        <div class="skill-card celeste">
+          <span class="skill-icon">🔧</span>
+          <div class="skill-name">Hardware e Ensamblaje</div>
+          <p class="skill-desc">Desmonta, ensambla y diagnostica computadoras. Serás el técnico que toda empresa necesita en su equipo.</p>
+        </div>
+        <div class="skill-card dorado">
+          <span class="skill-icon">🌐</span>
+          <div class="skill-name">Redes y Conectividad</div>
+          <p class="skill-desc">Diseña e implementa redes locales y entiende cómo funciona Internet desde adentro hacia afuera.</p>
+        </div>
+        <div class="skill-card violeta">
+          <span class="skill-icon">🗄️</span>
+          <div class="skill-name">Bases de Datos</div>
+          <p class="skill-desc">Organiza, consulta y gestiona información con sistemas de bases de datos profesionales como MySQL.</p>
+        </div>
+        <div class="skill-card rojo">
+          <span class="skill-icon">🎨</span>
+          <div class="skill-name">Diseño Web</div>
+          <p class="skill-desc">Crea sitios web atractivos y funcionales. Combina creatividad con habilidades técnicas para el mundo digital.</p>
+        </div>
+        <div class="skill-card rosa">
+          <span class="skill-icon">💡</span>
+          <div class="skill-name">Emprendimiento Digital</div>
+          <p class="skill-desc">Aprende a convertir tus habilidades técnicas en negocios exitosos que impulsen el desarrollo de tu comunidad.</p>
+        </div>
+      </div>
+
+      <!-- Galería del Bachillerato -->
+      <div class="section-header" style="margin-top: 4rem;">
+        <p class="section-tag">📸 En el Laboratorio</p>
+        <h2 class="section-title">Estudiantes en <span>Acción</span></h2>
+      </div>
+
+      <div class="bach-gallery">
+        <div class="bach-img-item">
+          <!--
+            🖼️ INSERTAR: Foto de estudiantes programando
+            <img src="images/programando.jpg" alt="Estudiantes programando">
+          -->
+          <div class="bach-img-ph">
+            <div class="ph-icon">⌨️</div>
+            <div class="ph-title">Estudiantes programando en el laboratorio</div>
+            <div class="ph-label">images/programando.jpg</div>
+          </div>
+          <div class="bach-img-overlay">⌨️ Programando soluciones para la comunidad</div>
+        </div>
+
+        <div class="bach-img-item">
+          <!--
+            🖼️ INSERTAR: Foto de ensamblaje de equipos
+            <img src="images/ensamblaje.jpg" alt="Ensamblando computadoras">
+          -->
+          <div class="bach-img-ph">
+            <div class="ph-icon">🔧</div>
+            <div class="ph-title">Ensamblando y reparando computadoras</div>
+            <div class="ph-label">images/ensamblaje.jpg</div>
+          </div>
+          <div class="bach-img-overlay">🔧 Técnicos en hardware formándose</div>
+        </div>
+
+        <div class="bach-img-item">
+          <!--
+            🖼️ INSERTAR: Foto de proyecto comunitario / presentación
+            <img src="images/proyecto.jpg" alt="Presentación de proyecto">
+          -->
+          <div class="bach-img-ph">
+            <div class="ph-icon">🎯</div>
+            <div class="ph-title">Presentación de proyectos tecnológicos</div>
+            <div class="ph-label"><img src="imagenes/" alt="">.jpg</div>
+          </div>
+          <div class="bach-img-overlay">🎯 Proyectos que transforman Aguanqueterique</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FRASE MOTIVACIONAL ======== -->
+  <section class="frase-section">
+    <div class="frase-box">
+      <p class="frase-text">
+        En el <span class="em">Instituto Sebastián Martínez</span>, no solo te enseñamos a usar la tecnología —<br>
+        te enseñamos a <span class="em">crearla, dominarla y usarla</span><br>para transformar tu futuro y el de tu comunidad.
+      </p>
+      <a href="Untitled-3.html" class="frase-cta">
+        📍 Visítanos en Aguanqueterique →
+      </a>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer>
+    <ul class="footer-nav">
+      <li><a href="Untitled-1.html">Inicio</a></li>
+      <li><a href="Untitled-2.html">Oferta Académica</a></li>
+      <li><a href="Untitled-3.html">Ubicación y Contacto</a></li>
+    </ul>
+    <p class="footer-copy">
+      © 2025 <span>Instituto Polivalente Sebastián Martínez Rivera</span> · Aguanqueterique, La Paz, Honduras 🇭🇳
+    </p>
+  </footer>
+
+</body>
+</html>

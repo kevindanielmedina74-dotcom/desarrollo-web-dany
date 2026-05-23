@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ubicación y Contacto · Instituto Sebastián Martínez Rivera</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul: #0A2463;
+      --azul-medio: #1E3A8A;
+      --celeste: #3B82F6;
+      --dorado: #F59E0B;
+      --dorado-claro: #FCD34D;
+      --blanco: #F8FAFC;
+      --gris: #94A3B8;
+      --oscuro: #0F172A;
+      --verde: #10B981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--oscuro);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(10,36,99,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid var(--dorado);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo .escudo {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 0 20px rgba(245,158,11,0.5);
+    }
+
+    .nav-logo-text .nombre {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--dorado);
+      line-height: 1;
+    }
+
+    .nav-logo-text .sub {
+      font-size: 0.65rem;
+      color: var(--gris);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--blanco);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--dorado);
+      color: var(--oscuro);
+    }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      padding: 8rem 3rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 60%, rgba(16,185,129,0.12) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(10,36,99,0.7) 0%, transparent 100%);
+    }
+
+    .page-hero-inner {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .page-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .page-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 3px;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title span {
+      background: linear-gradient(135deg, var(--verde), var(--celeste));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-desc {
+      font-size: 1rem;
+      color: #CBD5E1;
+      line-height: 1.8;
+    }
+
+    /* ===== MAIN GRID ===== */
+    .ubicacion-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 3rem 6rem;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ===== PANEL IZQUIERDO ===== */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Tarjeta de Dirección */
+    .info-card {
+      background: linear-gradient(135deg, rgba(30,58,138,0.4), rgba(10,36,99,0.6));
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 16px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--dorado), var(--celeste));
+    }
+
+    .info-card:hover {
+      border-color: rgba(245,158,11,0.3);
+      box-shadow: 0 10px 40px rgba(245,158,11,0.08);
+    }
+
+    .info-card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .info-card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dorado);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .info-card-text {
+      font-size: 0.95rem;
+      color: #CBD5E1;
+      line-height: 1.7;
+    }
+
+    .info-card-text strong {
+      color: var(--blanco);
+    }
+
+    /* Botón GPS */
+    .btn-gps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, var(--verde), #059669);
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(16,185,129,0.4);
+      width: 100%;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      margin-top: 0.25rem;
+    }
+
+    .btn-gps:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(16,185,129,0.6);
+    }
+
+    .btn-gps .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      animation: pulse-anim 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-anim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.5); }
+    }
+
+    /* Tarjeta Facebook */
+    .facebook-card {
+      background: linear-gradient(135deg, #1877F2, #0D47A1);
+      border: 1px solid rgba(24,119,242,0.4);
+      border-radius: 16px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .facebook-card::before {
+      content: 'f';
+      font-family: Georgia, serif;
+      font-size: 8rem;
+      font-weight: 900;
+      position: absolute;
+      top: -1.5rem;
+      right: -1rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+    }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .fb-icon {
+      width: 44px;
+      height: 44px;
+      background: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #1877F2;
+      flex-shrink: 0;
+    }
+
+    .fb-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    .fb-handle {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    .fb-desc {
+      font-size: 0.88rem;
+      opacity: 0.9;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-facebook {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: white;
+      color: #1877F2;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-facebook:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Horario */
+    .horario-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .horario-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(59,130,246,0.1);
+      font-size: 0.88rem;
+    }
+
+    .horario-row:last-child { border-bottom: none; }
+
+    .horario-dia { color: #94A3B8; }
+    .horario-hora { color: var(--blanco); font-weight: 500; }
+
+    .badge-abierto {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(16,185,129,0.15);
+      border: 1px solid var(--verde);
+      color: var(--verde);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 100px;
+      margin-top: 1rem;
+    }
+
+    /* ===== PANEL MAPA ===== */
+    .map-panel {
+      position: sticky;
+      top: 90px;
+    }
+
+    .map-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid rgba(59,130,246,0.2);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      position: relative;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 480px;
+      display: block;
+      border: none;
+    }
+
+    /* Overlay del mapa con botón */
+    .map-overlay-btn {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn-maps {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--dorado), #D97706);
+      color: var(--oscuro);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(245,158,11,0.4);
+    }
+
+    .btn-maps:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(245,158,11,0.6);
+    }
+
+    .btn-waze {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: rgba(30,58,138,0.4);
+      color: var(--blanco);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 2px solid rgba(59,130,246,0.3);
+      transition: all 0.3s;
+    }
+
+    .btn-waze:hover {
+      border-color: var(--celeste);
+      color: var(--celeste);
+      transform: translateY(-2px);
+    }
+
+    /* Coordenadas */
+    .coords-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--gris);
+      margin-top: 0.75rem;
+      font-family: monospace;
+    }
+
+    /* Etiqueta de mapa */
+    .map-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .map-label-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--verde);
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    .map-label span {
+      font-size: 0.82rem;
+      color: var(--verde);
+      font-weight: 600;
+    }
+
+    /* ===== SECCIÓN CÓMO LLEGAR ===== */
+    .como-llegar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 3rem 6rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 2px;
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, var(--verde), var(--celeste));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .ruta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .ruta-card {
+      background: linear-gradient(135deg, rgba(30,58,138,0.35), rgba(10,36,99,0.5));
+      border: 1px solid rgba(59,130,246,0.15);
+      border-radius: 16px;
+      padding: 1.75rem;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .ruta-card::before {
+      content: attr(data-num);
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 3.5rem;
+      color: rgba(245,158,11,0.08);
+      line-height: 1;
+    }
+
+    .ruta-card:hover {
+      border-color: rgba(245,158,11,0.3);
+      transform: translateY(-4px);
+    }
+
+    .ruta-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .ruta-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dorado);
+      margin-bottom: 0.5rem;
+    }
+
+    .ruta-desc {
+      font-size: 0.88rem;
+      color: #94A3B8;
+      line-height: 1.6;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: rgba(10,36,99,0.6);
+      border-top: 1px solid rgba(59,130,246,0.2);
+      padding: 2rem 3rem;
+      text-align: center;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-nav a {
+      text-decoration: none;
+      color: var(--gris);
+      font-size: 0.88rem;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover { color: var(--dorado); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(148,163,184,0.6);
+    }
+
+    .footer-copy span { color: var(--dorado); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+
+      .ubicacion-main {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem 4rem;
+      }
+
+      .map-panel { position: static; }
+
+      .map-overlay-btn { flex-direction: column; }
+
+      .ruta-grid { grid-template-columns: 1fr; }
+
+      .como-llegar { padding: 2rem 1.5rem 4rem; }
+      .page-hero { padding: 7rem 1.5rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== NAVBAR ======== -->
+  <nav>
+    <div class="nav-logo">
+      <div class="escudo">🏫</div>
+      <div class="nav-logo-text">
+        <div class="nombre">Inst. Sebastián Martínez</div>
+        <div class="sub">Aguanqueterique · La Paz · Honduras</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="Untitled-1.html">Inicio</a></li>
+      <li><a href="Untitled-2.html">Oferta Académica</a></li>
+      <li><a href="Untitled-3.html" class="active">Ubicación</a></li>
+    </ul>
+  </nav>
+
+  <!-- ======== PAGE HERO ======== -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-tag">📍 Encuéntranos en Honduras</p>
+      <h1 class="page-title">Ubicación <span>y Contacto</span></h1>
+      <p class="page-desc">
+        Estamos en el corazón de Aguanqueterique, La Paz. ¡Ven a visitarnos o contáctanos por nuestras redes sociales!
+      </p>
+    </div>
+  </section>
+
+  <!-- ======== MAIN GRID ======== -->
+  <div class="ubicacion-main">
+
+    <!-- ======== PANEL DE INFO ======== -->
+    <div class="info-panel">
+
+      <!-- Dirección -->
+      <div class="info-card">
+        <span class="info-card-icon">📍</span>
+        <div class="info-card-title">Dirección</div>
+        <p class="info-card-text">
+          <strong>Instituto Polivalente Sebastián Martínez Rivera</strong><br>
+          Casco urbano, Aguanqueterique<br>
+          Departamento de La Paz, Honduras 🇭🇳
+        </p>
+      </div>
+
+      <!-- Botón GPS -->
+      <a
+        href="https://www.google.com/maps/dir/?api=1&destination=Aguanqueterique,La+Paz,Honduras&travelmode=driving"
+        target="_blank"
+        rel="noopener"
+        class="btn-gps"
+      >
+        <div class="pulse-dot"></div>
+        🧭 ¡Cómo llegar ahora! (GPS en tiempo real)
+      </a>
+
+      <!-- Horarios -->
+      <div class="info-card">
+        <span class="info-card-icon">⏰</span>
+        <div class="info-card-title">Horario de Atención</div>
+        <div class="horario-grid">
+          <div class="horario-row">
+            <span class="horario-dia">Lunes – Viernes</span>
+            <span class="horario-hora">7:00 AM – 4:00 PM</span>
+          </div>
+          <div class="horario-row">
+            <span class="horario-dia">Sábados</span>
+            <span class="horario-hora">8:00 AM – 12:00 PM</span>
+          </div>
+          <div class="horario-row">
+            <span class="horario-dia">Domingos</span>
+            <span class="horario-hora">Cerrado</span>
+          </div>
+        </div>
+        <div class="badge-abierto">
+          <span style="width:6px;height:6px;background:var(--verde);border-radius:50%;display:inline-block;"></span>
+          En periodo lectivo — Horario activo
+        </div>
+      </div>
+
+      <!-- Facebook -->
+      <div class="facebook-card">
+        <div class="fb-header">
+          <div class="fb-icon">f</div>
+          <div>
+            <div class="fb-name">Instituto Polivalente<br>Sebastián Martínez Rivera</div>
+            <div class="fb-handle">Página oficial de Facebook</div>
+          </div>
+        </div>
+        <p class="fb-desc">
+          Síguenos en Facebook para recibir avisos urgentes, información de matrícula, eventos de última hora y los logros de nuestra comunidad educativa. ¡Únete a nuestra familia digital!
+        </p>
+        <!--
+          🔗 CAMBIAR EL ENLACE:
+          Reemplaza el href por el link real de tu página de Facebook.
+          Por ejemplo: https://www.facebook.com/InstitutoSebastianMartinezRivera
+        -->
+        <a
+          href="https://www.facebook.com"
+          target="_blank"
+          rel="noopener"
+          class="btn-facebook"
+        >
+          👍 Seguir en Facebook →
+        </a>
+      </div>
+
+      <!-- Contacto adicional -->
+      <div class="info-card">
+        <span class="info-card-icon">📞</span>
+        <div class="info-card-title">Contacto Directo</div>
+        <p class="info-card-text">
+          Para información sobre matriculación, documentos y trámites administrativos, visita nuestras instalaciones o escríbenos a través de nuestra página de Facebook oficial.<br><br>
+          <strong>📱 También puedes encontrarnos en:</strong><br>
+          Facebook · WhatsApp Institucional
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ======== PANEL MAPA ======== -->
+    <div class="map-panel">
+      <div class="map-label">
+        <div class="map-label-dot"></div>
+        <span>Ubicación en tiempo real · Aguanqueterique, La Paz</span>
+      </div>
+
+      <div class="map-frame">
+        <!--
+          MAPA DE GOOGLE MAPS INTEGRADO
+          Municipio de Aguanqueterique, La Paz, Honduras
+        -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30741.08!2d-87.9!3d14.02!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6c4a1234567890%3A0xabcdef1234567890!2sAguanqueterique%2C%20La%20Paz%2C%20Honduras!5e0!3m2!1ses!2shn!4v1234567890"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa de Aguanqueterique, La Paz, Honduras"
+        ></iframe>
+      </div>
+
+      <!-- Botones de navegación -->
+      <div class="map-overlay-btn">
+        <a
+          href="https://www.google.com/maps/dir/?api=1&destination=Aguanqueterique,La+Paz,Honduras&travelmode=driving"
+          target="_blank"
+          rel="noopener"
+          class="btn-maps"
+        >
+          🗺️ Abrir en Google Maps
+        </a>
+        <a
+          href="https://waze.com/ul?q=Aguanqueterique+La+Paz+Honduras&navigate=yes"
+          target="_blank"
+          rel="noopener"
+          class="btn-waze"
+        >
+          🚗 Abrir en Waze
+        </a>
+      </div>
+
+      <div class="coords-tag">
+        📌 Aguanqueterique · La Paz · Honduras
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======== CÓMO LLEGAR ======== -->
+  <section class="como-llegar">
+    <div class="section-header">
+      <p class="section-tag">🧭 Guía de Acceso</p>
+      <h2 class="section-title">¿Cómo <span>Llegar?</span></h2>
+    </div>
+
+    <div class="ruta-grid">
+      <div class="ruta-card" data-num="01">
+        <span class="ruta-icon">🚌</span>
+        <div class="ruta-title">Desde Tegucigalpa</div>
+        <p class="ruta-desc">
+          Toma la carretera hacia el departamento de La Paz. Desde La Paz, aborda transporte hacia Aguanqueterique. El instituto se encuentra en el casco urbano del municipio.
+        </p>
+      </div>
+      <div class="ruta-card" data-num="02">
+        <span class="ruta-icon">🚗</span>
+        <div class="ruta-title">En Vehículo Propio</div>
+        <p class="ruta-desc">
+          Usa Google Maps o Waze y escribe "Aguanqueterique, La Paz, Honduras". Los botones de navegación de esta página te llevarán directamente al destino.
+        </p>
+      </div>
+      <div class="ruta-card" data-num="03">
+        <span class="ruta-icon">📱</span>
+        <div class="ruta-title">GPS en Tu Móvil</div>
+        <p class="ruta-desc">
+          Presiona el botón verde "¡Cómo llegar ahora!" para abrir automáticamente la navegación GPS desde tu ubicación actual. Compatible con iPhone y Android.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer>
+    <ul class="footer-nav">
+      <li><a href="Untitled-1.html">Inicio</a></li>
+      <li><a href="Untitled-2.html">Oferta Académica</a></li>
+      <li><a href="Untitled-3.html">Ubicación y Contacto</a></li>
+    </ul>
+    <p class="footer-copy">
+      © 2025 <span>Instituto Polivalente Sebastián Martínez Rivera</span> · Aguanqueterique, La Paz, Honduras 🇭🇳
+    </p>
+  </footer>
+
+</body>
+</html>
